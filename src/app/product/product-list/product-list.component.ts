@@ -16,9 +16,15 @@ export class ProductListComponent implements OnInit{
   }
 
   ngOnInit(): void {
-    this.productService.getProducts().subscribe(data => {
-      this.products = data;
-    })
+    this.productService.getProducts().subscribe({
+      next: (data) => {
+        console.log('Products received:', data);
+        this.products = Array.isArray(data) ? data : (data as any).products || [];
+      },
+      error: (err) => {
+        console.error('Error fetching products:', err);
+      }
+    });
   }
 
 

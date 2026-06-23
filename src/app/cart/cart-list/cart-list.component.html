@@ -1,1 +1,23 @@
-<p>cart-list works!</p>
+<div class="container-sm">
+  <h2>Cart</h2>
+  <mat-card>
+    <mat-card-content>
+      <div class="cart-item" *ngFor="let item of cartItems">
+        <img class="cart-item-img" src="/assets/images/{{item.imageURL}}" alt="{{item.name}}">
+        <div class="cart-item-details">
+          <span class="item-name">{{item.name}}</span>
+          <span class="item-price">{{item.price | currency: 'PHP'}}</span>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+      <div class="cart-total">
+        <span>Total</span>
+        <span>{{totalPrice | currency: 'PHP'}}</span>
+      </div>
+      <div class="cart-actions">
+        <button mat-flat-button (click)="clearCart()">Clear</button>
+        <button mat-raised-button color="accent" (click)="checkOut()">Checkout</button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
